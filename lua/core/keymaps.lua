@@ -94,6 +94,17 @@ vim.keymap.set('n', '<leader>x', ':Bdelete<CR>', { silent = true })
 vim.keymap.set('n', '<leader>e', ':Neotree toggle<CR>', { silent = true })
 vim.keymap.set('n', '<Leader>gr', ':!git checkout HEAD -- %<CR>:e!<CR>', { silent = true, desc = "Откатить файл к коммиту" })
 
+-- Возврат на предыдущую позицию после прыжков (gg, G и др.)
+vim.keymap.set("n", "gr", "''", { desc = "Вернуться на предыдущую строку" })
+
+-- Переход на первый непробельный символ строки вместо начала строки
+vim.keymap.set({ "n", "v" }, "0", "^", { desc = "Первый символ строки" })
+
+-- Быстрое удаление внутри скобок
+vim.keymap.set("n", "<leader>(", "di(", { desc = "Удалить внутри ()" })
+vim.keymap.set("n", "<leader>[", "di[", { desc = "Удалить внутри []" })
+vim.keymap.set("n", "<leader>{", "di{", { desc = "Удалить внутри {}" })
+
 vim.keymap.set("n", "<leader>R", function()
   require("core.cpp_manager").build_and_run()
 end, { desc = "CMake: Собрать и запустить проект" })
